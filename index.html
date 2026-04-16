@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Teleprompter</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Loading overlay -->
+  <div id="loading" class="hidden">
+    <div class="spinner"></div>
+    <div class="loading-msg" id="loading-msg">Loading...</div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast"></div>
+
+  <!-- Top bar -->
+  <div class="topbar" id="topbar">
+    <button class="icon-btn back hidden" id="btn-back">‹</button>
+    <span class="topbar-title" id="topbar-title">Teleprompter</span>
+    <span class="topbar-sub" id="progress-label"></span>
+    <button class="icon-btn hidden" id="btn-new-speech" title="New Speech">+</button>
+    <button class="icon-btn hidden" id="btn-edit-speech" title="Edit">✎</button>
+  </div>
+
+  <!-- Password View -->
+  <div class="view active" id="view-password">
+    <div class="password-logo">🎙</div>
+    <div class="password-title">Teleprompter</div>
+    <div class="password-sub">Enter your PIN to continue</div>
+    <input type="password" id="pin-input" inputmode="numeric" maxlength="10" placeholder="••••">
+    <button class="btn btn-primary" style="max-width:240px;width:100%" id="btn-pin">Unlock</button>
+    <div id="pin-error"></div>
+  </div>
+
+  <!-- Setup View -->
+  <div class="view" id="view-setup">
+    <div class="setup-header">
+      <div class="logo">🎙</div>
+      <h2>Connect your storage</h2>
+      <p>Your speeches are saved to JSONBin — a free cloud service. Follow the steps below, then paste your credentials here. You only need to do this once per device.</p>
+    </div>
+
+    <div class="setup-steps">
+      <div class="setup-step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Create a Bin</strong>
+          <p>On JSONBin.io, click <strong>+ New Bin</strong> in the left sidebar.</p>
+          <p>Paste this as the content: <code>{"speeches":[]}</code></p>
+          <p>Give it a name like <em>Teleprompter</em> and click <strong>Create</strong>.</p>
+          <p>The page URL will update to something like <code>/b/abc123...</code> — that long ID after <code>/b/</code> is your <strong>Bin ID</strong>.</p>
+        </div>
+      </div>
+      <div class="setup-step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>Get your Master Key</strong>
+          <p>Click your profile icon (top right) → <strong>API Keys</strong>.</p>
+          <p>Under <em>Master Key</em>, click <strong>Show Key</strong> and copy it. It starts with <code>$2a$10$...</code></p>
+        </div>
+      </div>
+      <div class="setup-step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>Paste them below</strong>
+          <p>Enter both values and tap Connect. That's it — your speeches will sync across any device you set up this way.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="setup-fields">
+      <div class="field-group">
+        <label>Bin ID</label>
+        <input type="text" id="input-bin-id" placeholder="e.g. 6612abc123def456" autocomplete="off" autocorrect="off" spellcheck="false">
+      </div>
+      <div class="field-group">
+        <label>Master Key</label>
+        <input type="password" id="input-api-key" placeholder="$2a$10$..." autocomplete="off" autocorrect="off" spellcheck="false">
+      </div>
+      <button class="btn btn-primary btn-full" id="btn-connect">Connect</button>
+    </div>
+
+    <div class="setup-footer">
+      <p>Already set up on another device? Just enter the same Bin ID and Master Key.</p>
+    </div>
+  </div>
+
+  <!-- Home View -->
+  <div class="view" id="view-home">
+    <div class="speeches-list" id="speeches-list"></div>
+  </div>
+
+  <!-- Prompter View -->
+  <div class="view" id="view-prompter">
+    <div id="section-indicator">
+      <button class="sec-arrow" id="btn-sec-prev">‹</button>
+      <span id="section-name"></span>
+      <button class="sec-arrow" id="btn-sec-next">›</button>
+    </div>
+    <div id="timer-row">
+      <span class="timer-icon">⏱</span>
+      <span id="timer-display">0:00</span>
+    </div>
+    <div class="line-display">
+      <div class="line-text" id="current-line"></div>
+    </div>
+    <div class="nav-buttons">
+      <button class="nav-btn" id="btn-prev">← Prev</button>
+      <button class="nav-btn" id="btn-next">Next →</button>
+    </div>
+    <!-- Scrubber -->
+    <div id="scrubber">
+      <div id="scrubber-track">
+        <div id="scrubber-thumb"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit View -->
+  <div class="view" id="view-edit">
+    <div class="edit-fields">
+      <input type="text" id="speech-name-input" placeholder="Speech name..." maxlength="60">
+      <span class="edit-label">One line per entry. Blank lines = pauses. Start a line with <strong style="color:#4a9eff;font-weight:600"># </strong> to mark a section.</span>
+    </div>
+    <textarea id="speech-editor" spellcheck="true" autocorrect="on"></textarea>
+    <div class="edit-actions">
+      <button class="btn btn-secondary" id="btn-cancel">Cancel</button>
+      <button class="btn btn-primary" id="btn-save">Save</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
